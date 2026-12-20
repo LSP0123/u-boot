@@ -1,0 +1,17 @@
+/*
+ * SPDX-License-Identifier:     GPL-2.0+
+ *
+ * RK3566 BOX DEMO V10 (hd50) board - U-Boot stage device tree.
+ * Console: UART2 (0xfe660000) @ 1500000 via CONFIG_DEBUG_UART in the
+ * board defconfig. The full board config lives in the kernel DTS
+ * (rk3566-box-demo-v10-hd50.dts in linux-rockchip).
+ */
+
+/dts-v1/;
+#include "rk3566.dtsi"
+#include "rk3568-u-boot.dtsi"
+
+/ {
+	model = "Rockchip RK3566 BOX DEMO V10 ANDROID Board";
+	compatible = "rockchip,rk3566-box-demo-v10-hd50", "rockchip,rk3566";
+};
