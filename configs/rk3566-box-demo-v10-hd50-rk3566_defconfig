@@ -225,3 +225,8 @@ CONFIG_AVB_LIBAVB_AB=y
 CONFIG_AVB_LIBAVB_ATX=y
 CONFIG_AVB_LIBAVB_USER=y
 CONFIG_RK_AVB_LIBAVB_USER=y
+# ADC download key: enable the SPL-stage key check so the single board
+# button (SARADC channel 0, see the adc-keys node in the board dts)
+# enters loader/download mode like the vendor firmware.
+CONFIG_SPL_INPUT=y
+CONFIG_SPL_ADC_KEY=y
