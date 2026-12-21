@@ -14,4 +14,27 @@
 / {
 	model = "Rockchip RK3566 BOX DEMO V10 ANDROID Board";
 	compatible = "rockchip,rk3566-box-demo-v10-hd50", "rockchip,rk3566";
+
+	/* ADC download key (matches the vendor U-Boot DTB): the single
+	 * board button is wired to SARADC channel 0. SPL checks it via
+	 * spl_rockchip_dnl_key_pressed() (CONFIG_SPL_INPUT +
+	 * CONFIG_SPL_ADC_KEY) and U-Boot proper re-checks it in
+	 * setup_download_mode() (boot_rkimg.c), which runs the
+	 * "download" command -> rockusb/BROM loader mode, i.e. the
+	 * button enters loader exactly like the vendor firmware.
+	 * Thresholds use the kernel-proven vol-up value (1750 uV). */
+	adc-keys {
+		compatible = "adc-keys";
+		io-channels = <&saradc 0>;
+		io-channel-names = "buttons";
+		keyup-threshold-microvolt = <1800000>;
+		u-boot,dm-spl;
+
+		volup-key {
+			u-boot,dm-spl;
+			linux,code = <KEY_VOLUMEUP>;
+			label = "volume up";
+			press-threshold-microvolt = <1750>;
+		};
+	};
 };
