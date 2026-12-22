@@ -39,3 +39,17 @@
 		};
 	};
 };
+
+/* eMMC: drop the HS200 flag inherited from rk3568-u-boot.dtsi (Zero 3
+ * profile). The vendor BSP declares no high-speed mode for this
+ * controller, and on this board the HS200 negotiation fails in the SPL
+ * stage: the probe dies before the GPT/FIT are ever read and the BROM
+ * falls back to maskrom. Proven by experiment E5 (an Armbian SPL with a
+ * vendor-style GPT whose uboot partition covers the FIT at 8MB still
+ * lands in maskrom when booted from eMMC, while the same SPL loads fine
+ * from TF - sdmmc0 runs without hs200). Boot the eMMC at the default bus
+ * speed instead.
+ */
+&sdhci {
+	/delete-property/ mmc-hs200-1_8v;
+};
