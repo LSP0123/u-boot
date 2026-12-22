@@ -230,3 +230,12 @@ CONFIG_RK_AVB_LIBAVB_USER=y
 # enters loader/download mode like the vendor firmware.
 CONFIG_SPL_INPUT=y
 CONFIG_SPL_ADC_KEY=y
+# eMMC boot fix: SPL_DM_SEQ_ALIAS makes device numbering follow the
+# /aliases node (mmc0=&sdhci, mmc1=&sdmmc0, mmc2=&sdmmc1) instead of the
+# DT bind order. Without it the eMMC (sdhci, 3rd MMC controller) gets
+# devnum 2, and spl-boot-order.c maps devnum >= 2 to -ENOSYS - silently
+# skipping the eMMC from the SPL load list, so the board falls back to
+# BROM maskrom whenever only the eMMC holds the loader. With seq
+# aliases the eMMC becomes devnum 0 (BOOT_DEVICE_MMC1) and the TF card
+# becomes devnum 1 (BOOT_DEVICE_MMC2); both paths stay bootable.
+CONFIG_SPL_DM_SEQ_ALIAS=y
